@@ -11,11 +11,13 @@ import {
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
 
 const canvas = document.querySelector('#c')
 const scrolls = document.querySelectorAll('.s')
 
-const loader = new GLTFLoader()
+// movement-504.glb is meshopt-compressed (gltf-transform meshopt, 42 MB -> 8 MB)
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const renderer = new WebGLRenderer({
   canvas,
   alpha: true,
@@ -27,7 +29,8 @@ const scene = new Scene()
 
 renderer.setSize(canvas.clientWidth, canvas.clientHeight)
 
-const camera = new PerspectiveCamera(2, canvas.clientWidth / canvas.clientHeight, 0.1, 1000)
+// camera sits ~200 units away (zoom is off): keep near/far tight around the model so its thin stacked layers don't z-fight
+const camera = new PerspectiveCamera(2, canvas.clientWidth / canvas.clientHeight, 180, 225)
 camera.position.set(0, 200, 0)
 camera.rotation.set(0, 0, 180)
 
