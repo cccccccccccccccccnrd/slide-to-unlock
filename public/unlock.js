@@ -60,6 +60,12 @@ model.position.set(0, -2.9, 0)
 scene.add(model)
 
 loader.load('movement-504.glb', (gltf) => {
+  // hide the climbing handles on the back (straps, retainers, reinforcements, orange webbing)
+  const handles = []
+  gltf.scene.traverse((node) => {
+    if (/^Rear_(Orange_Climbing_)?Handle_/.test(node.name)) handles.push(node)
+  })
+  handles.forEach((node) => node.removeFromParent())
   model.add(gltf.scene)
 }, undefined, (error) => {
   console.error(error)
